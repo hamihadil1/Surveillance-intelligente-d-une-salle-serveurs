@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Equipe n°1 / Blackbox - Hadil Hami",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp",
+      "top": -2.72,
+      "left": 4.8,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -148.8,
+      "left": -36.9,
+      "rotate": 270,
+      "attrs": { "temperature": "-7.6", "humidity": "51" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_cell",
+      "top": 39.4,
+      "left": -241.3,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_cool",
+      "top": 63.6,
+      "left": 291.8,
+      "rotate": 90,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 133.2,
+      "left": 313.8,
+      "rotate": 90,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 358.34,
+      "left": -47.77,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:D4", "green", [] ],
+    [ "pot_cell:VCC", "esp:3V3", "red", [] ],
+    [ "pot_cell:GND", "esp:GND.1", "black", [] ],
+    [ "pot_cell:SIG", "esp:VP", "yellow", [] ],
+    [ "led_cool:A", "esp:D2", "blue", [] ],
+    [ "led_cool:C", "esp:GND.1", "black", [] ],
+    [ "led_alarm:A", "esp:D5", "red", [] ],
+    [ "led_alarm:C", "esp:GND.1", "black", [] ],
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.1", "black", [] ],
+    [ "oled1:SDA", "esp:D21", "cyan", [] ],
+    [ "oled1:SCL", "esp:D22", "purple", [] ]
+  ],
+  "dependencies": {}
+}
