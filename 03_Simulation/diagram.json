@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "Equipe n°1 / Blackbox - Hadil Hami",
+  "author": "Equipe n°1 / Blackbox",
   "editor": "wokwi",
   "parts": [
     {
@@ -13,15 +13,23 @@
     },
     {
       "type": "wokwi-dht22",
-      "id": "dht1",
-      "top": -148.8,
-      "left": -36.9,
-      "rotate": 270,
-      "attrs": { "temperature": "-7.6", "humidity": "51" }
+      "id": "dht_inside",
+      "top": -93,
+      "left": 258.3,
+      "rotate": 90,
+      "attrs": { "temperature": "24", "humidity": "50" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht_outside",
+      "top": -179.4,
+      "left": 152.7,
+      "rotate": 90,
+      "attrs": { "temperature": "18", "humidity": "45" }
     },
     {
       "type": "wokwi-potentiometer",
-      "id": "pot_cell",
+      "id": "pot_airflow",
       "top": 39.4,
       "left": -241.3,
       "rotate": 270,
@@ -54,12 +62,15 @@
   "connections": [
     [ "esp:TX0", "$serialMonitor:RX", "", [] ],
     [ "esp:RX0", "$serialMonitor:TX", "", [] ],
-    [ "dht1:VCC", "esp:3V3", "red", [] ],
-    [ "dht1:GND", "esp:GND.1", "black", [] ],
-    [ "dht1:SDA", "esp:D4", "green", [] ],
-    [ "pot_cell:VCC", "esp:3V3", "red", [] ],
-    [ "pot_cell:GND", "esp:GND.1", "black", [] ],
-    [ "pot_cell:SIG", "esp:VP", "yellow", [] ],
+    [ "dht_inside:VCC", "esp:3V3", "red", [] ],
+    [ "dht_inside:GND", "esp:GND.1", "black", [] ],
+    [ "dht_inside:SDA", "esp:D4", "green", [] ],
+    [ "dht_outside:VCC", "esp:3V3", "red", [] ],
+    [ "dht_outside:GND", "esp:GND.1", "black", [] ],
+    [ "dht_outside:SDA", "esp:D25", "green", [] ],
+    [ "pot_airflow:VCC", "esp:3V3", "red", [] ],
+    [ "pot_airflow:GND", "esp:GND.1", "black", [] ],
+    [ "pot_airflow:SIG", "esp:VP", "yellow", [] ],
     [ "led_cool:A", "esp:D2", "blue", [] ],
     [ "led_cool:C", "esp:GND.1", "black", [] ],
     [ "led_alarm:A", "esp:D5", "red", [] ],
