@@ -1,0 +1,5 @@
+user edge_node
+topic write thermoguard/edge/telemetry
+
+user fog_bridge
+topic read thermoguard/edge/telemetry
