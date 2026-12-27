@@ -9,7 +9,7 @@ import psycopg2
 
 # -------------------- CONFIGURATION MQTT (OPTION C / E5) --------------------
 
-MQTT_BROKER = os.getenv("MQTT_HOST", "mosquitto")
+MQTT_BROKER = os.getenv("MQTT_HOST", "broker.hivemq.com")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 MQTT_TOPIC = os.getenv("MQTT_TOPIC", "thermoguard/edge/telemetry")
 MQTT_USER = os.getenv("MQTT_USER", "").strip()
@@ -18,11 +18,11 @@ MQTT_PASSWORD = os.getenv("MQTT_PASSWORD", "")
 
 # -------------------- CONFIGURATION POSTGRESQL --------------------
 
-DB_HOST = os.getenv("PG_HOST") or os.getenv("DB_HOST", "postgres")
+DB_HOST = os.getenv("PG_HOST") or os.getenv("DB_HOST", "127.0.0.1")
 DB_PORT = int(os.getenv("PG_PORT") or os.getenv("DB_PORT", "5432"))
 DB_NAME = os.getenv("PG_DB") or os.getenv("DB_NAME", "thermoguard")
 DB_USER = os.getenv("PG_USER") or os.getenv("DB_USER", "thermoguard_user")
-DB_PASSWORD = os.getenv("PG_PASSWORD") or os.getenv("DB_PASSWORD", "")
+DB_PASSWORD = os.getenv("PG_PASSWORD") or os.getenv("DB_PASSWORD", "1234")
 
 
 # -------------------- SCHEMA & REQUETE SQL --------------------
